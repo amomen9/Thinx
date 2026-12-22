@@ -175,6 +175,9 @@ services:
       # Ali begin: Ollama endpoint: lets .env point the backend at an external Ollama, such as the VM host
       - OLLAMA_HOST=${OLLAMA_HOST:-http://ollama:11434}
       # Ali end: Ollama endpoint
+      # Ali begin: Value review host: the one extra Ollama host name the value review accepts, such as host.docker.internal
+      - VALUE_REVIEW_OLLAMA_HOST=${VALUE_REVIEW_OLLAMA_HOST:-}
+      # Ali end: Value review host
     volumes:
       # Mount backend code for hot-reload (changes reflect immediately)
       - ./backend:/app
