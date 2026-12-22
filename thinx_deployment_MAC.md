@@ -209,14 +209,19 @@ The native Ollama:
     ollama serve            # leave running, or: brew services start ollama
     ollama pull llama3
 
-To point the stack at it, set these two lines in **.env** (the backend reads **OLLAMA_HOST** from
-there, so **docker-compose.yml** stays as it is) and apply them:
+To point the stack at it, set these three lines in **.env** (the backend reads both Ollama settings
+from there, so **docker-compose.yml** stays as it is) and apply them:
 
     COMPOSE_PROFILES=no-ai
     OLLAMA_HOST=http://host.docker.internal:11434
+    VALUE_REVIEW_OLLAMA_HOST=host.docker.internal
 
     docker stop ollama_service 2>/dev/null; docker compose up -d
     docker compose exec backend curl -s http://host.docker.internal:11434/api/tags
+
+**VALUE_REVIEW_OLLAMA_HOST** names the one host besides **ollama** and **localhost** that the value
+review accepts; without it the value review refuses the native Ollama, while the AI mapper still
+works.
 
 The last line should list the models of the native Ollama. Only local models belong here: Ollama can
 also offer cloud models (names ending in **:cloud**), which send the prompt, and so column names and

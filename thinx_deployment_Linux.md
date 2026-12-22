@@ -200,8 +200,9 @@ container uses the CPU even on a machine that has one.
 
 - **No usable GPU here, but one on another machine** (typically this Linux is a virtual machine,
   which does not see the host's GPU). Run Ollama natively on the machine with the GPU, set
-  **COMPOSE_PROFILES=no-ai** and **OLLAMA_HOST=http://that-machine:11434** in **.env**, and run
-  **docker compose up -d**. Ollama listens on 127.0.0.1 only, so that machine needs a port proxy or
+  **COMPOSE_PROFILES=no-ai**, **OLLAMA_HOST=http://that-machine:11434** and
+  **VALUE_REVIEW_OLLAMA_HOST=that-machine** (the one extra host the value review accepts) in **.env**,
+  and run **docker compose up -d**. Ollama listens on 127.0.0.1 only, so that machine needs a port proxy or
   **OLLAMA_HOST=0.0.0.0** on its side, with a firewall rule that admits this machine alone.
   **thinx_deployment_Windows.md**, step 8, shows this for a Windows host.
 

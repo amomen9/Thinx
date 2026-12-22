@@ -245,12 +245,17 @@ Then in **.env**:
 
     COMPOSE_PROFILES=no-ai
     OLLAMA_HOST=http://host.docker.internal:11434
+    VALUE_REVIEW_OLLAMA_HOST=host.docker.internal
 
 and apply it:
 
     docker stop ollama_service
     docker compose up -d
     docker compose exec backend curl -s http://host.docker.internal:11434/api/tags
+
+**VALUE_REVIEW_OLLAMA_HOST** names the one host besides **ollama** and **localhost** that the value
+review accepts; without it the value review refuses the native Ollama, while the AI mapper still
+works.
 
 The last line should list the models of the native Ollama. Only local models belong here: the
 Ollama app can also offer cloud models (names ending in **:cloud**), which send the prompt, and so
@@ -263,8 +268,8 @@ firewall rule limited to that network (as administrator; the addresses are examp
     netsh interface portproxy add v4tov4 listenaddress=192.168.171.1 listenport=11434 connectaddress=127.0.0.1 connectport=11434
     New-NetFirewallRule -DisplayName 'Ollama for VMs' -Direction Inbound -Protocol TCP -LocalPort 11434 -RemoteAddress 192.168.171.0/24 -Action Allow
 
-In the virtual machine's **.env**: **OLLAMA_HOST=http://192.168.171.1:11434** and
-**COMPOSE_PROFILES=no-ai**.
+In the virtual machine's **.env**: **OLLAMA_HOST=http://192.168.171.1:11434**,
+**VALUE_REVIEW_OLLAMA_HOST=192.168.171.1** and **COMPOSE_PROFILES=no-ai**.
 
 **Option 2 - Ollama in the container on an NVIDIA GPU.** Docker Desktop passes NVIDIA GPUs through
 WSL 2 when a current NVIDIA driver is installed on Windows (**nvidia-smi** in PowerShell shows the
